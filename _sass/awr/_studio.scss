@@ -842,7 +842,8 @@ footer {
       width: 100%;
       height: auto;
       aspect-ratio: 4 / 3;
-      border-radius: 4px;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(23, 38, 56, 0.08);
     }
 
     img.awr-art-dark {
@@ -1267,8 +1268,8 @@ footer {
   }
 }
 
-// Dark mode — swap the ivory illustrations for their midnight variants so no
-// bright sticker floats on the dark page.
+// Dark mode — swap the light desktop photo for its midnight variant so no
+// bright photo floats on the dark page.
 :root[data-bs-theme='dark'] .awr-home {
   .awr-hero-art {
     img.awr-art-light {
@@ -1277,6 +1278,7 @@ footer {
 
     img.awr-art-dark {
       display: block;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
   }
 
