@@ -323,7 +323,8 @@ main {
 // Post / page header block
 article > header {
   h1 {
-    margin-top: 0.25rem;
+    // breathing room under the 3rem top bar (was 4px, title touched the bar)
+    margin-top: 2rem;
   }
 
   .post-desc {
@@ -445,6 +446,26 @@ article > header {
     }
   }
 
+  // Diagrams — <picture> swaps a 1040px desktop board for a 720px portrait board
+  figure.awr-diagram {
+    display: block;
+    margin: 1.7rem 0;
+    padding: 0;
+
+    picture {
+      display: block;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--awr-line);
+      border-radius: 6px;
+      background: var(--awr-bg);
+    }
+  }
+
   // Tables
   .table-wrapper {
     border: 1px solid var(--awr-line);
@@ -552,6 +573,13 @@ article > header {
 
 #sidebar {
   border-right: 1px solid var(--sidebar-border-color);
+
+  #avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
   .site-title {
     font-weight: 800;
@@ -798,6 +826,10 @@ footer {
       aspect-ratio: 4 / 3;
       border-radius: 4px;
     }
+
+    img.awr-art-dark {
+      display: none;
+    }
   }
 
   // ---------- Section heads ----------
@@ -929,18 +961,42 @@ footer {
   }
 
   .awr-subject-thumb {
-    display: block;
+    // 1:1 square — Chirpy wraps every <img> in .preview-img (40:21 crop); the two
+    // theme variants (light / dark) are stacked in the same grid cell instead.
+    display: grid;
+    grid-template-columns: 68px;
+    grid-template-rows: 68px;
+    width: 68px;
+    height: 68px;
     overflow: hidden;
     border: 1px solid var(--awr-line);
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--awr-surface);
     line-height: 0;
+
+    .preview-img {
+      grid-area: 1 / 1;
+      width: 68px;
+      height: 68px;
+      aspect-ratio: 1 / 1;
+      border-radius: 0;
+      background: transparent;
+
+      &::before {
+        content: none; // no shimmer sweep on a 68px square
+      }
+    }
 
     img {
       display: block;
       width: 68px;
       height: 68px;
-      object-fit: cover;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    img.awr-thumb-d {
+      display: none;
     }
   }
 
@@ -1193,15 +1249,27 @@ footer {
   }
 }
 
-// Dark mode: soften the ivory illustrations so they sit like prints on midnight
+// Dark mode — swap the ivory illustrations for their midnight variants so no
+// bright sticker floats on the dark page.
 :root[data-bs-theme='dark'] .awr-home {
-  .awr-hero-art img {
-    box-shadow: 0 0 0 1px var(--awr-line);
-    filter: brightness(0.9) saturate(0.9);
+  .awr-hero-art {
+    img.awr-art-light {
+      display: none;
+    }
+
+    img.awr-art-dark {
+      display: block;
+    }
   }
 
-  .awr-subject-thumb img {
-    filter: brightness(0.92) saturate(0.9);
+  .awr-subject-thumb {
+    img:not(.awr-thumb-d) {
+      display: none;
+    }
+
+    img.awr-thumb-d {
+      display: block;
+    }
   }
 }
 
@@ -1289,6 +1357,18 @@ footer {
       > a:hover {
         padding-left: 0.35rem;
       }
+    }
+
+    .awr-subject-thumb {
+      grid-template-columns: 54px;
+      grid-template-rows: 54px;
+      width: 54px;
+      height: 54px;
+    }
+
+    .awr-subject-thumb .preview-img {
+      width: 54px;
+      height: 54px;
     }
 
     .awr-subject-thumb img {

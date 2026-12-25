@@ -51,11 +51,21 @@ layout: default
     </div>
     <figure class="awr-hero-art">
       <img
+        class="awr-art-light"
         src="{{ '/assets/img/awr-hero.webp' | relative_url }}"
         alt="퇴근 후 작업실을 표현한 일러스트 — 웜 아이보리 배경에 딥 네이비 책상, 노트북, 노트와 따뜻한 조명 스탠드가 놓여 있다"
         width="1200"
         height="900"
         fetchpriority="high"
+      >
+      <img
+        class="awr-art-dark"
+        src="{{ '/assets/img/awr-hero-dark.webp' | relative_url }}"
+        alt=""
+        width="1200"
+        height="900"
+        loading="lazy"
+        decoding="async"
       >
     </figure>
   </section>
@@ -80,6 +90,7 @@ layout: default
           <span class="awr-subject-no">01</span>
           <span class="awr-subject-thumb">
             <img src="{{ '/assets/img/cat-web.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
+            <img class="awr-thumb-d" src="{{ '/assets/img/cat-web-dark.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
           </span>
           <span class="awr-subject-text">
             <span class="awr-subject-name">웹사이트 제작·배포</span>
@@ -103,6 +114,7 @@ layout: default
           <span class="awr-subject-no">02</span>
           <span class="awr-subject-thumb">
             <img src="{{ '/assets/img/cat-product.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
+            <img class="awr-thumb-d" src="{{ '/assets/img/cat-product-dark.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
           </span>
           <span class="awr-subject-text">
             <span class="awr-subject-name">디지털 상품 제작기</span>
@@ -126,6 +138,7 @@ layout: default
           <span class="awr-subject-no">03</span>
           <span class="awr-subject-thumb">
             <img src="{{ '/assets/img/cat-ai.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
+            <img class="awr-thumb-d" src="{{ '/assets/img/cat-ai-dark.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
           </span>
           <span class="awr-subject-text">
             <span class="awr-subject-name">AI 자동화 실험</span>
@@ -143,7 +156,8 @@ layout: default
   </section>
 
   <!-- ============ EDITOR'S PICK ============ -->
-  {% if picks.size > 0 %}
+  {% comment %}Only once the archive has 5+ posts — below that the pick would duplicate the latest feed.{% endcomment %}
+  {% if picks.size > 0 and n_posts >= 5 %}
     <section class="awr-featured" aria-labelledby="awr-featured-title">
       <header class="awr-section-head">
         <div>
@@ -155,8 +169,9 @@ layout: default
 
       <div class="awr-featured-grid">
         {% for post in picks %}
-          {% assign words = post.content | strip_html | number_of_words: 'auto' %}
-          {% assign rtime = words | divided_by: 180 %}
+          {% comment %}Korean reads by characters, not by spaces: ~500 non-space chars per minute (ceil).{% endcomment %}
+          {% assign chars = post.content | strip_html | strip_newlines | remove: ' ' | size %}
+          {% assign rtime = chars | plus: 499 | divided_by: 500 %}
           {% if rtime < 1 %}{% assign rtime = 1 %}{% endif %}
           <article class="awr-card">
             <a class="awr-card-link" href="{{ post.url | relative_url }}">

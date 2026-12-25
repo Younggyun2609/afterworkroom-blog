@@ -1,0 +1,28 @@
+{#- AFTER WORK ROOM — Korean reading time: characters (spaces excluded) ÷ 500/min, rounded up.
+    Same formula as the home cards (`_layouts/home.html`), so both show the same "N분". -#}
+{% assign chars = include.content | strip_html | strip_newlines | remove: ' ' | size %}
+{% assign read_time = chars | plus: 499 | divided_by: 500 %}
+
+{% unless read_time > 0 %}
+  {% assign read_time = 1 %}
+{% endunless %}
+
+{% capture read_prompt %}
+  {{- site.data.locales[include.lang].post.read_time.prompt -}}
+{% endcapture %}
+
+<span
+  class="readtime"
+  data-bs-toggle="tooltip"
+  data-bs-placement="bottom"
+  title="약 {{ chars }}자 · {{ read_time }}분"
+>
+  <em>
+    {{- read_time -}}
+    {{ ' ' }}
+    {{- site.data.locales[include.lang].post.read_time.unit -}}
+  </em>
+  {%- if include.prompt -%}
+    {{ read_prompt }}
+  {%- endif -%}
+</span>
