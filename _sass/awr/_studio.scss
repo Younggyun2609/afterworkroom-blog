@@ -931,7 +931,9 @@ footer {
   .awr-subject-thumb {
     display: block;
     overflow: hidden;
+    border: 1px solid var(--awr-line);
     border-radius: 4px;
+    background: var(--awr-surface);
     line-height: 0;
 
     img {
@@ -1192,9 +1194,15 @@ footer {
 }
 
 // Dark mode: soften the ivory illustrations so they sit like prints on midnight
-:root[data-bs-theme='dark'] .awr-home .awr-hero-art img {
-  box-shadow: 0 0 0 1px var(--awr-line);
-  filter: brightness(0.9) saturate(0.9);
+:root[data-bs-theme='dark'] .awr-home {
+  .awr-hero-art img {
+    box-shadow: 0 0 0 1px var(--awr-line);
+    filter: brightness(0.9) saturate(0.9);
+  }
+
+  .awr-subject-thumb img {
+    filter: brightness(0.92) saturate(0.9);
+  }
 }
 
 // ---------- Responsive ----------
