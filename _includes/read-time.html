@@ -1,7 +1,7 @@
-{#- AFTER WORK ROOM — Korean reading time: characters (spaces excluded) ÷ 500/min, rounded up.
+{#- AFTER WORK ROOM — Korean reading time: characters (spaces excluded) ÷ 500/min, rounded to the nearest minute.
     Same formula as the home cards (`_layouts/home.html`), so both show the same "N분". -#}
 {% assign chars = include.content | strip_html | strip_newlines | remove: ' ' | size %}
-{% assign read_time = chars | plus: 499 | divided_by: 500 %}
+{% assign read_time = chars | plus: 250 | divided_by: 500 %}
 
 {% unless read_time > 0 %}
   {% assign read_time = 1 %}

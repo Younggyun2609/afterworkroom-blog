@@ -446,14 +446,20 @@ article > header {
     }
   }
 
-  // Diagrams — <picture> swaps a 1040px desktop board for a 720px portrait board
-  figure.awr-diagram {
+  // Diagrams — two boards per diagram: a 1040px desktop board and a 720px
+  // portrait board, swapped by viewport. Chirpy's refactor-content moves the
+  // `w-*` class of each <img> onto its <a> wrapper, so we target that wrapper.
+  .awr-diagram {
     display: block;
     margin: 1.7rem 0;
     padding: 0;
 
-    picture {
-      display: block;
+    a.img-link {
+      display: inline-flex;
+
+      &.w-awr-m {
+        display: none;
+      }
     }
 
     img {
@@ -503,6 +509,18 @@ article > header {
           }
         }
       }
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .content .awr-diagram a.img-link {
+    &.w-awr-pc {
+      display: none;
+    }
+
+    &.w-awr-m {
+      display: inline-flex;
     }
   }
 }

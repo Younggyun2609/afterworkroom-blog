@@ -169,9 +169,9 @@ layout: default
 
       <div class="awr-featured-grid">
         {% for post in picks %}
-          {% comment %}Korean reads by characters, not by spaces: ~500 non-space chars per minute (ceil).{% endcomment %}
+          {% comment %}Korean reads by characters, not by spaces: ~500 non-space chars per minute, rounded to the nearest minute.{% endcomment %}
           {% assign chars = post.content | strip_html | strip_newlines | remove: ' ' | size %}
-          {% assign rtime = chars | plus: 499 | divided_by: 500 %}
+          {% assign rtime = chars | plus: 250 | divided_by: 500 %}
           {% if rtime < 1 %}{% assign rtime = 1 %}{% endif %}
           <article class="awr-card">
             <a class="awr-card-link" href="{{ post.url | relative_url }}">

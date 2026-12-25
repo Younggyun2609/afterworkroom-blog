@@ -29,8 +29,10 @@ GitHub Pages에 커스텀 도메인을 붙이면 HTTPS 인증서는 보통 자�
 
 **문제 A**는 인증서가 발급되지 않아 HTTPS가 안 되는 문제, **문제 B**는 인증서 승인 후 HTTPS 접속에서 404가 나는 문제입니다. 원인이 다를 수 있는 별개 문제라 해결 방법도 나눠 적었습니다.
 
-<figure class="awr-diagram"><picture><source media="(max-width: 767.98px)" srcset="/assets/img/diagrams/github-pages-dns-https-structure-mobile.webp"><img
-src="/assets/img/diagrams/github-pages-dns-https-structure-pc.webp" alt="Cloudflare DNS에서 GitHub Pages를 거쳐 afterworkroom.com으로 이어지는 연결 구조 도식 — A 레코드 4개(185.199.108~111.153)와 www CNAME(younggyun2609.github.io), Custom domain afterworkroom.com, 인증서 state approved, Enforce HTTPS, HTTPS HTTP/2 200과 HTTP 301 리다이렉트" width="1040" height="520" loading="lazy"></picture></figure>
+<div class="awr-diagram">
+<img src="/assets/img/diagrams/github-pages-dns-https-structure-pc.webp" class="w-awr-pc" alt="Cloudflare DNS에서 GitHub Pages를 거쳐 afterworkroom.com으로 이어지는 연결 구조 도식 — A 레코드 4개(185.199.108~111.153)와 www CNAME(younggyun2609.github.io), Custom domain afterworkroom.com, 인증서 state approved, Enforce HTTPS, HTTPS HTTP/2 200과 HTTP 301 리다이렉트" width="1040" height="520" loading="lazy">
+<img src="/assets/img/diagrams/github-pages-dns-https-structure-mobile.webp" class="w-awr-m" alt="Cloudflare DNS에서 GitHub Pages를 거쳐 afterworkroom.com으로 이어지는 연결 구조 도식 — A 레코드 4개(185.199.108~111.153)와 www CNAME(younggyun2609.github.io), Custom domain afterworkroom.com, 인증서 state approved, Enforce HTTPS, HTTPS HTTP/2 200과 HTTP 301 리다이렉트" width="720" height="922" loading="lazy">
+</div>
 
 ## 2. 왜 이 오류가 발생했나? (확인된 사실 vs 추정)
 
@@ -72,8 +74,10 @@ GitHub 공식 문서는 인증서 발급이 몇 분이 지나도 진행되지 �
 
 공식 문서: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) (2026-12-26 확인)
 
-<figure class="awr-diagram"><picture><source media="(max-width: 767.98px)" srcset="/assets/img/diagrams/github-pages-certificate-404-flow-mobile.webp"><img
-src="/assets/img/diagrams/github-pages-certificate-404-flow-pc.webp" alt="GitHub Pages HTTPS 문제 A와 문제 B 해결 흐름 도식 — 문제 A는 07:03 https_certificate false에서 Custom domain을 제거·재등록해 07:06 인증서 approved·Enforce HTTPS 전환, 문제 B는 HTTPS 404에서 Actions 워크플로(run 51805009894) rerun 후 약 2분 뒤 HTTP/2 200 복구" width="1040" height="689" loading="lazy"></picture></figure>
+<div class="awr-diagram">
+<img src="/assets/img/diagrams/github-pages-certificate-404-flow-pc.webp" class="w-awr-pc" alt="GitHub Pages HTTPS 문제 A와 문제 B 해결 흐름 도식 — 문제 A는 07:03 https_certificate false에서 Custom domain을 제거·재등록해 07:06 인증서 approved·Enforce HTTPS 전환, 문제 B는 HTTPS 404에서 Actions 워크플로(run 51805009894) rerun 후 약 2분 뒤 HTTP/2 200 복구" width="1040" height="689" loading="lazy">
+<img src="/assets/img/diagrams/github-pages-certificate-404-flow-mobile.webp" class="w-awr-m" alt="GitHub Pages HTTPS 문제 A와 문제 B 해결 흐름 도식 — 문제 A는 07:03 https_certificate false에서 Custom domain을 제거·재등록해 07:06 인증서 approved·Enforce HTTPS 전환, 문제 B는 HTTPS 404에서 Actions 워크플로(run 51805009894) rerun 후 약 2분 뒤 HTTP/2 200 복구" width="720" height="972" loading="lazy">
+</div>
 
 ## 5. 독자용 문제 해결 순서 (중단 기준 포함)
 

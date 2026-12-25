@@ -39,8 +39,10 @@ tags: [크몽, 디지털상품, 사주리포트, 심사, 재제출]
 
 **추정**: 당시 넣었던 가격 문구·점수판·추천 문구가 서비스의 객관적 정보를 전달하기보다 검증하기 어려운 평가·홍보 표현으로 읽혔을 가능성이 있다고 보고, 재제출 이미지에서 셋 다 뺐습니다. 다만 크몽은 개별 문구의 세부 반려 근거를 공개하지 않았으므로, 어느 문구가 직접 원인이었는지는 확인할 수 없습니다.
 
-<figure class="awr-diagram"><picture><source media="(max-width: 767.98px)" srcset="/assets/img/diagrams/kmong-main-image-before-after-mobile.webp"><img
-src="/assets/img/diagrams/kmong-main-image-before-after-pc.webp" alt="크몽 메인 이미지 수정 전·후 구성 비교 도식 — 수정 전에는 가격 문구·점수판·추천 문구가 제거 대상, 수정 후 1200×900 이미지에는 상품명·상징 일러스트·핵심 주제만 남김. 크몽이 보낸 사유는 '메인이미지등록 수정 요청'이며 가격·점수판·추천 문구가 원인으로 추정(개별 반려 근거 미공개)" width="1040" height="566" loading="lazy"></picture></figure>
+<div class="awr-diagram">
+<img src="/assets/img/diagrams/kmong-main-image-before-after-pc.webp" class="w-awr-pc" alt="크몽 메인 이미지 수정 전·후 구성 비교 도식 — 수정 전에는 가격 문구·점수판·추천 문구가 제거 대상, 수정 후 1200×900 이미지에는 상품명·상징 일러스트·핵심 주제만 남김. 크몽이 보낸 사유는 '메인이미지등록 수정 요청'이며 가격·점수판·추천 문구가 원인으로 추정(개별 반려 근거 미공개)" width="1040" height="566" loading="lazy">
+<img src="/assets/img/diagrams/kmong-main-image-before-after-mobile.webp" class="w-awr-m" alt="크몽 메인 이미지 수정 전·후 구성 비교 도식 — 수정 전에는 가격 문구·점수판·추천 문구가 제거 대상, 수정 후 1200×900 이미지에는 상품명·상징 일러스트·핵심 주제만 남김. 크몽이 보낸 사유는 '메인이미지등록 수정 요청'이며 가격·점수판·추천 문구가 원인으로 추정(개별 반려 근거 미공개)" width="720" height="866" loading="lazy">
+</div>
 
 ### 메인 이미지 허용·회피 구성 (이번 사례에서 정리한 기준)
 
@@ -66,8 +68,10 @@ src="/assets/img/diagrams/kmong-main-image-before-after-pc.webp" alt="크몽 메
 
 ## 3건 서비스는 지금 어떻게 됐나
 
-<figure class="awr-diagram"><picture><source media="(max-width: 767.98px)" srcset="/assets/img/diagrams/kmong-review-flow-mobile.webp"><img
-src="/assets/img/diagrams/kmong-review-flow-pc.webp" alt="크몽 반려 3건 처리 흐름 도식 — 12-17 16:20 비승인, 같은 날 16:45 1200×900 새 메인 이미지로 재제출, 12-17~21 추가 비승인 0건, 12-23 실측 전체 12건 판매중 (12-21 전체 13건에서 임시저장 1건 삭제 후 12건)" width="1040" height="524" loading="lazy"></picture></figure>
+<div class="awr-diagram">
+<img src="/assets/img/diagrams/kmong-review-flow-pc.webp" class="w-awr-pc" alt="크몽 반려 3건 처리 흐름 도식 — 12-17 16:20 비승인, 같은 날 16:45 1200×900 새 메인 이미지로 재제출, 12-17~21 추가 비승인 0건, 12-23 실측 전체 12건 판매중 (12-21 전체 13건에서 임시저장 1건 삭제 후 12건)" width="1040" height="524" loading="lazy">
+<img src="/assets/img/diagrams/kmong-review-flow-mobile.webp" class="w-awr-m" alt="크몽 반려 3건 처리 흐름 도식 — 12-17 16:20 비승인, 같은 날 16:45 1200×900 새 메인 이미지로 재제출, 12-17~21 추가 비승인 0건, 12-23 실측 전체 12건 판매중 (12-21 전체 13건에서 임시저장 1건 삭제 후 12건)" width="720" height="965" loading="lazy">
+</div>
 
 | 서비스 번호 | 상품 | 12-17 비승인 사유 | 이후 확인된 상태 |
 | --- | --- | --- | --- |
