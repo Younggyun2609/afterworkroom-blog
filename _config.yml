@@ -16,10 +16,10 @@ timezone: Asia/Seoul
 
 title: 퇴근 후 직장인의 작업실 # the main title
 
-tagline: 코딩 몰라도 AI로 직접 만들고, 심사받고, 팔아 본 기록 # it will display as the subtitle
+tagline: 퇴근 후, 나만의 디지털 자산을 만듭니다. # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  비개발자 직장인이 AI를 도구 삼아 디지털 상품과 웹페이지를 직접 만들고, 플랫폼 심사를 거쳐 판매한 과정을 기록합니다.
+  비개발자 직장인이 AI와 함께 웹사이트를 구축하고 디지털 상품을 만들어 심사·판매·개선한 과정을 기록합니다.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.

@@ -1,0 +1,215 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{% comment %}
+  AFTER WORK ROOM — Editorial Magazine home.
+  Chirpy's search, theme toggle, pagination and post URL scheme are untouched;
+  only this layout (hero · 01–03 subject index · Editor's Pick · latest feed) is ours.
+{% endcomment %}
+
+{% assign picks = site.posts | slice: 0, 2 %}
+
+{% assign cat_web = '웹사이트 제작·배포' %}
+{% assign cat_product = '디지털 상품 제작기' %}
+{% assign cat_ai = 'AI 자동화 실험' %}
+
+{% assign n_web = site.categories[cat_web] | size %}
+{% assign n_product = site.categories[cat_product] | size %}
+{% assign n_ai = site.categories[cat_ai] | size %}
+{% assign n_posts = site.posts | size %}
+
+{% capture url_web %}/categories/{{ cat_web | slugify | url_encode }}/{% endcapture %}
+{% capture url_product %}/categories/{{ cat_product | slugify | url_encode }}/{% endcapture %}
+{% capture url_ai %}/categories/{{ cat_ai | slugify | url_encode }}/{% endcapture %}
+
+<div class="awr-home">
+  <!-- ============ HERO ============ -->
+  <section class="awr-hero" aria-labelledby="awr-hero-title">
+    <div class="awr-hero-copy">
+      <p class="awr-eyebrow">Build · Test · Learn · Repeat</p>
+      <h1 class="awr-hero-title" id="awr-hero-title">퇴근 후,<br>나만의 디지털 자산을 만듭니다.</h1>
+      <p class="awr-hero-lead">
+        비개발자의 웹사이트 구축부터 디지털 상품 제작·판매, AI 자동화 실험까지.
+        직접 시도하고 실패하고 고친 과정을 기록합니다.
+      </p>
+      <div class="awr-hero-actions">
+        <a class="awr-cta" href="#awr-latest">
+          운영 기록 살펴보기 <span class="awr-cta-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="awr-cta-link" href="{{ '/about/' | relative_url }}">소개 보기</a>
+      </div>
+      <p class="awr-hero-meta">
+        <span>운영 기록 {{ n_posts }}편</span>
+        <span class="awr-sep" aria-hidden="true">·</span>
+        <span>주제 {{ site.categories | size }}개</span>
+        <span class="awr-sep" aria-hidden="true">·</span>
+        <span>2026.12 시작</span>
+      </p>
+    </div>
+    <figure class="awr-hero-art">
+      <img
+        src="{{ '/assets/img/awr-hero.webp' | relative_url }}"
+        alt="퇴근 후 작업실을 표현한 일러스트 — 웜 아이보리 배경에 딥 네이비 책상, 노트북, 노트와 따뜻한 조명 스탠드가 놓여 있다"
+        width="1200"
+        height="900"
+        fetchpriority="high"
+      >
+    </figure>
+  </section>
+
+  <!-- ============ 01 / 02 / 03 SUBJECT INDEX ============ -->
+  <section class="awr-subjects" aria-labelledby="awr-subjects-title">
+    <div class="awr-subjects-intro">
+      <p class="awr-kicker">Subjects</p>
+      <h2 class="awr-subjects-title" id="awr-subjects-title">세 갈래 주제,<br>꾸준히 쌓는 기록.</h2>
+      <p class="awr-subjects-desc">
+        웹사이트 제작·배포, 디지털 상품 제작, AI 자동화 실험. 각 주제의 글은 주제별 아카이브에 모아 둡니다.
+      </p>
+    </div>
+
+    <ol class="awr-subject-list">
+      <li class="awr-subject-row">
+        {% if n_web > 0 %}
+          <a href="{{ url_web | relative_url }}">
+        {% else %}
+          <div class="awr-subject-inner">
+        {% endif %}
+          <span class="awr-subject-no">01</span>
+          <span class="awr-subject-thumb">
+            <img src="{{ '/assets/img/cat-web.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
+          </span>
+          <span class="awr-subject-text">
+            <span class="awr-subject-name">웹사이트 제작·배포</span>
+            <span class="awr-subject-desc">도메인, GitHub Pages, HTTPS, SEO</span>
+          </span>
+          <span class="awr-subject-count">{% if n_web > 0 %}{{ n_web }}편{% else %}준비 중{% endif %}</span>
+          <span class="awr-subject-arrow" aria-hidden="true">→</span>
+        {% if n_web > 0 %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      </li>
+
+      <li class="awr-subject-row">
+        {% if n_product > 0 %}
+          <a href="{{ url_product | relative_url }}">
+        {% else %}
+          <div class="awr-subject-inner">
+        {% endif %}
+          <span class="awr-subject-no">02</span>
+          <span class="awr-subject-thumb">
+            <img src="{{ '/assets/img/cat-product.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
+          </span>
+          <span class="awr-subject-text">
+            <span class="awr-subject-name">디지털 상품 제작기</span>
+            <span class="awr-subject-desc">PDF 기획, 크몽 등록·심사, 판매 운영</span>
+          </span>
+          <span class="awr-subject-count">{% if n_product > 0 %}{{ n_product }}편{% else %}준비 중{% endif %}</span>
+          <span class="awr-subject-arrow" aria-hidden="true">→</span>
+        {% if n_product > 0 %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      </li>
+
+      <li class="awr-subject-row{% if n_ai == 0 %} is-soon{% endif %}">
+        {% if n_ai > 0 %}
+          <a href="{{ url_ai | relative_url }}">
+        {% else %}
+          <div class="awr-subject-inner">
+        {% endif %}
+          <span class="awr-subject-no">03</span>
+          <span class="awr-subject-thumb">
+            <img src="{{ '/assets/img/cat-ai.webp' | relative_url }}" alt="" width="68" height="68" loading="lazy">
+          </span>
+          <span class="awr-subject-text">
+            <span class="awr-subject-name">AI 자동화 실험</span>
+            <span class="awr-subject-desc">워크플로, 도구 검증, 시행착오</span>
+          </span>
+          <span class="awr-subject-count">{% if n_ai > 0 %}{{ n_ai }}편{% else %}준비 중{% endif %}</span>
+          <span class="awr-subject-arrow" aria-hidden="true">→</span>
+        {% if n_ai > 0 %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ EDITOR'S PICK ============ -->
+  {% if picks.size > 0 %}
+    <section class="awr-featured" aria-labelledby="awr-featured-title">
+      <header class="awr-section-head">
+        <div>
+          <p class="awr-kicker">Editor’s Pick</p>
+          <h2 class="awr-section-title" id="awr-featured-title">대표 운영 기록</h2>
+        </div>
+        <p class="awr-section-note">직접 시도하고, 확인하고, 고친 과정만 담았습니다.</p>
+      </header>
+
+      <div class="awr-featured-grid">
+        {% for post in picks %}
+          {% assign words = post.content | strip_html | number_of_words: 'auto' %}
+          {% assign rtime = words | divided_by: 180 %}
+          {% if rtime < 1 %}{% assign rtime = 1 %}{% endif %}
+          <article class="awr-card">
+            <a class="awr-card-link" href="{{ post.url | relative_url }}">
+              <span class="awr-card-top">
+                <span class="awr-card-cat">{{ post.categories | first }}</span>
+                <span class="awr-card-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              </span>
+              <h3 class="awr-card-title">{{ post.title }}</h3>
+              {% if post.description %}
+                <p class="awr-card-desc">{{ post.description }}</p>
+              {% endif %}
+              <span class="awr-card-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+                <span class="awr-sep" aria-hidden="true">·</span>
+                <span>약 {{ rtime }}분</span>
+                <span class="awr-card-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- ============ LATEST FEED ============ -->
+  <section id="awr-latest" class="awr-latest" aria-labelledby="awr-latest-title">
+    <header class="awr-section-head">
+      <div>
+        <p class="awr-kicker">Latest Field Notes</p>
+        <h2 class="awr-section-title" id="awr-latest-title">최근 기록</h2>
+      </div>
+      <p class="awr-section-note">
+        전체 {{ n_posts }}편 ·
+        <a class="awr-more" href="{{ '/archives/' | relative_url }}">아카이브 보기 →</a>
+      </p>
+    </header>
+
+    <div id="post-list" class="awr-feed">
+      {% for post in paginator.posts %}
+        <a class="awr-feed-row" href="{{ post.url | relative_url }}">
+          <span class="awr-feed-idx" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="awr-feed-body">
+            <span class="awr-feed-cat">{{ post.categories | first }}</span>
+            <span class="awr-feed-title">{{ post.title }}</span>
+          </span>
+          <time class="awr-feed-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+          <span class="awr-feed-arrow" aria-hidden="true">→</span>
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if paginator.total_pages > 1 %}
+      {% include post-paginator.html %}
+    {% endif %}
+  </section>
+</div>
